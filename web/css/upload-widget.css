@@ -1,0 +1,154 @@
+#fixed-file-uploaders {
+    background: rgb(25, 24, 24);
+    width: 19vw;
+    /* Essenziale: Imposta il contesto di posizionamento per il pulsante 'X' */
+    
+    color: rgb(215, 224, 192);
+
+    position: fixed;
+    bottom: 5px;
+    right: 5px;
+
+
+    padding: 25px; /* Spazio interno per il contenuto */
+    padding-inline: 15px;
+    
+    
+    /* Spaziature */
+    padding: 25px; 
+    padding-inline: 15px;
+}
+
+#fixed-file-uploaders:last-child {
+    margin-bottom: 0.5rem;
+} 
+
+#uploads {
+    /* Limita l'altezza e abilita lo scroll */
+    max-height: 35vh;
+    overflow-y: auto; 
+    
+    /* Flex Container per impilare i file */
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    
+    /* Flex: può essere rimpicciolito se necessario (ma i suoi figli non lo faranno) */
+    flex-basis: auto; 
+
+    /*codice per rendere la scrollbar invisibile*/
+    &::-webkit-scrollbar-thumb:hover {
+        background: #8893f5 !important;
+        
+    }
+
+    &::-webkit-scrollbar-track {
+        -webkit-box-shadow: inset 0 0 6px rgba(83, 83, 83, 0.07);
+        background-color: #595358;
+        width: 3px;
+        border-radius: 10em;
+        display:none;
+    }
+
+    &::-webkit-scrollbar {
+        width: 1px;
+        border-radius: 5px;
+        display:none;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        width: 1px;
+        border-radius: 10em;
+        display:none;
+    }
+}
+
+.main-header-title {
+    position: absolute;
+    top: 5px; 
+    left: 15px;
+    font-size: 1rem; 
+    font-weight: bold;
+    color: rgb(215, 224, 192);
+    z-index: 10;
+    padding-bottom: 5px;
+}
+
+.close-btn {
+    position: absolute; 
+    top: -3px; 
+    right: 3px; 
+    background: none;
+    border: none;
+    font-size: 1.5rem; 
+    color: white; 
+    cursor: pointer;
+    line-height: 1; 
+    z-index: 10; 
+    opacity: 0.7;
+    transition: opacity 0.2s;
+}
+.see-more-btn {
+    position: absolute; 
+    top: -7px; 
+    right: 30px; 
+    background: none;
+    border: none;
+    font-size: 1.5rem; 
+    color: white; 
+    cursor: pointer;
+    line-height: 1; 
+    z-index: 10; 
+    opacity: 0.7;
+    transition: opacity 0.2s;
+}
+
+/* ==================================== */
+/* 5. Progress Bar                      */
+/* ==================================== */
+.upload-track, .upload-track-global {
+    position: absolute; 
+    bottom: 0; 
+    left: 0;
+    width: 100%;
+    height: 5px; 
+    background: rgb(60, 60, 60); 
+    border-radius: 0 0 5px 5px;
+    overflow: hidden; 
+}
+
+.upload-progress, .upload-progress-global {
+    height: 100%; 
+    width: 0%; 
+    transition: width 0.4s ease-out; 
+
+    background: linear-gradient(to right, red, blue);
+    
+    background-size: 17vw 100%; 
+    background-position: left center; 
+    display: block;
+}
+
+.upload-progress-global { 
+    background-size: 19vw 100%; 
+}
+
+/* --- Stili .upload-progress-wrap (modificati) --- */
+.upload-progress-wrap {
+    height: 9vh; 
+    width: 17vw;
+    background: rgb(47, 45, 45);
+    position: relative; 
+    padding: 5px; 
+    color: rgb(215, 224, 192);
+    padding-bottom: 10px; 
+    align-items: center;
+    overflow: hidden;
+    
+    flex-shrink: 0; 
+}
+
+.file-content {
+    padding: 5px;
+    margin-left: 3px;
+}

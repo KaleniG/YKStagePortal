@@ -1,0 +1,11 @@
+.trash-file-item.active 
+{
+    background-color: #e6f0ff !important;
+    font-weight: 600;
+}
+
+.trash-file-item:hover 
+{
+    background-color: #e9ecef !important;
+    cursor: pointer;
+}

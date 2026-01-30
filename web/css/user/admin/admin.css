@@ -1,0 +1,75 @@
+#context-menu {
+    display: none;
+    position: absolute;
+    /* Permette di posizionarlo ovunque */
+    z-index: 1050;
+    /* Z-index superiore per coprire altri elementi di Bootstrap */
+    height: 100px;
+    padding: 10px;
+    background-color: white;
+}
+
+#context-menu a {
+    margin-bottom: 20px;
+}
+
+.row.id input {
+    text-transform: uppercase;
+    /* Forza la visualizzazione in maiuscolo */
+}
+
+#breadcrumb {
+    display: flex;
+    gap: 0.5rem;
+    max-width: 700px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    text-overflow: ellipsis;
+
+    
+    &::-webkit-scrollbar-thumb:hover {
+        background: #8893f5 !important;
+    }
+
+    &::-webkit-scrollbar-track {
+        -webkit-box-shadow: inset 0 0 6px rgba(83, 83, 83, 0.07);
+        background-color: #595358;
+        width: 3px;
+        border-radius: 10em;
+    }
+
+    &::-webkit-scrollbar {
+        width: 1px;
+        background-color: #f1f1f1;
+        border-radius: 5px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background-color: #0d6efd;
+        width: 1px;
+        border-radius: 10em;
+    }
+}
+
+table tr:hover {
+    background-color: #f1f1f1;
+}
+table tr.active 
+{
+    background-color: #e6f0ff;   /* azzurrino chiaro */
+    font-weight: 600;
+}
+
+
+
+
+
+#breadcrumb span {
+    white-space: nowrap;
+    border-radius: 3px;
+    padding: 5px;
+}
+
+#left-groups {
+    padding: 10px;
+}

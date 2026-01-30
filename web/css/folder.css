@@ -1,0 +1,137 @@
+.list-group-item 
+{
+    cursor: pointer;
+    user-select: none;
+}
+
+.list-group-item.active 
+{
+    background-color: #0d6efd;
+    color: white;
+}
+
+
+.list-group-item:hover 
+{
+    background-color: #e9ecef;
+    color: black;
+
+}
+
+#root-label.active-root 
+{
+    font-weight: bold;
+    color: #0d6efd;
+}
+
+/*Per il contextmenu*/
+
+#folder-context-menu 
+{
+    min-width: 200px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    border-radius: 0.5rem;
+    padding: 0.25rem 0;
+}
+
+#folder-context-menu .dropdown-item 
+{
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+#folder-context-menu .dropdown-item:hover 
+{
+    background-color: #f8f9fa;
+}
+
+#btn-add-subfolder {
+    visibility: hidden; /* nascosto ma occupa spazio */
+}
+
+#btn-add-subfolder.visible {
+    visibility: visible; /* lo mostri senza modificare il layout */
+}
+
+/* evidenziazione delle cartelle nella colonna destra */
+#right-folders .folder-item.active {
+    background-color: #e6f0ff;   /* azzurrino chiaro */
+    font-weight: 600;
+}
+
+#right-folders .file-item.active {
+    background-color: #e6f0ff;
+    font-weight: 600;
+}
+
+.input-inline-rename {
+    /* 1. Sovrascrive 'display: block' di form-control per mantenere tutto sulla stessa riga */
+    display: inline-block; 
+
+    /* 2. Imposta una larghezza che preferisci */
+    width: 200px; /* Esempio: puoi usare '20%' o '10em' in base alle tue necessità */
+
+    /* Opzionale: Allinea verticalmente se necessario */
+    vertical-align: middle;
+}
+#btn-erase img {
+    /* Imposta una larghezza fissa e piccola per l'immagine all'interno del bottone */
+    width: 24px; /* O qualsiasi dimensione tu desideri, es. 20px, 24px */
+    height: auto; /* Mantiene le proporzioni */
+    
+    /* Puoi anche assicurarti che non ci sia padding extra all'interno del bottone se l'immagine è troppo grande */
+    display: block; /* Aiuta a eliminare margini/spazi indesiderati a volte */
+    margin: 0 auto; /* Centra l'immagine se il bottone è più grande */
+}
+/* Passo 1: Imposta il layout della tabella a 'fixed' */
+table {
+    table-layout: fixed;
+    width: 100%;
+}
+
+/* Passo 2: Assegna le larghezze alle colonne Fisse */
+table th:nth-child(1),
+table td:nth-child(1) {
+    width: 30px; /* Checkbox */
+}
+table th:nth-child(2){
+    width: 140px;
+}
+table th:nth-child(3),
+table td:nth-child(3) {
+    width: 120px; /* Creato il */
+}
+
+table th:nth-child(4),
+table td:nth-child(4) {
+    width: 120px; /* Modificato il */
+}
+
+table th:nth-child(5),
+table td:nth-child(5) {
+    width: 80px; /* Dimensione */
+}
+
+
+/* Passo 3: Assicurati che il testo lungo venga troncato nella colonna Nome */
+table td:not(:has(input:not([hidden]))) {
+    overflow: hidden; 
+    white-space: nowrap; 
+    text-overflow: ellipsis; 
+}
+
+/* Stile per l'input compatto */
+.input-compact {
+    /* Limita la larghezza del contenitore dell'input */
+    
+    /* Puoi usare anche una larghezza massima, es. max-width: 120px; */
+    display: flex;
+}
+
+/* Stile opzionale per rendere il testo di aiuto meno invasivo */
+.form-text {
+    font-size: 0.85rem;
+    color: #6c757d; /* Grigio scuro per sottotitoli */
+}
+
+

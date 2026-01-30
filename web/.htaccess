@@ -1,0 +1,15 @@
+# Enable URL rewriting
+RewriteEngine on
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule . index.php [L]
+
+# Allow large file uploads
+LimitRequestBody 12737418240
+
+# PHP settings
+php_value upload_max_filesize 12G
+php_value post_max_size 12G
+php_value max_execution_time 7200
+php_value max_input_time 7200
+php_value memory_limit 2048M

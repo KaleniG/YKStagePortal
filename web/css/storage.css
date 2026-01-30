@@ -1,0 +1,111 @@
+body {
+  background: #f8f9fa;
+  /* Bootstrap light gray */
+  color: #212529;
+  /* Bootstrap text color */
+  min-height: 100vh;
+  padding: 2rem;
+}
+
+.drop-zone {
+  border: 2px dashed rgba(0, 0, 0, 0.15);
+  border-radius: .75rem;
+  padding: 2rem;
+  text-align: center;
+  transition: border-color .2s ease;
+  position: relative;
+  background: rgba(0, 0, 0, 0.02);
+  cursor: pointer;
+}
+
+.drop-zone.dragover {
+  border-color: #0d6efd;
+  /* Bootstrap primary */
+  background: rgba(13, 110, 253, 0.05);
+}
+
+.drop-zone input[type=file] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.thumb {
+  width: 180px;
+  height: 220px;
+  padding: 10px;
+  border-radius: 10px;
+  background: #f7f7f7;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 10px;
+  position: relative;
+  overflow: hidden;
+}
+
+.thumb-icon img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.thumb-icon {
+  width: 100%;
+  height: 140px;
+  background: #ddd;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 3rem;
+  border-radius: 8px;
+}
+
+.thumb-name {
+  font-size: 0.9rem;
+  margin-top: 6px;
+  text-align: center;
+}
+
+.thumb-size {
+  font-size: 0.8rem;
+  color: #666;
+  margin-bottom: 6px;
+}
+
+.thumb-progress {
+  width: 100%;
+  height: 8px;
+  margin-top: auto;
+}
+
+.progress {
+  height: 1rem;
+  font-size: .75rem;
+}
+
+#fileUrl {
+  background-color: rgba(13, 110, 253, 0.15);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 0.9rem;
+  word-break: break-all;
+  display: inline-block;
+  max-width: 60%;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+#fileUrl a {
+  color: #0d6efd;
+  text-decoration: none;
+}
+
+#fileUrl a:hover {
+  color: #0a58ca;
+  text-decoration: underline;
+}

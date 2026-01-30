@@ -1,0 +1,21 @@
+#device-context-menu {
+    min-width: 180px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    border-radius: 0.5rem;
+    padding: 0.25rem 0;
+}
+
+#device-context-menu .dropdown-item {
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+#device-context-menu .dropdown-item:hover {
+    background-color: #f1f1f1;
+}
+
+/* Evidenziazione del device selezionato */
+.device-row.active {
+    background-color: #e6f0ff;   /* stesso azzurrino delle cartelle */
+    font-weight: 600;
+}

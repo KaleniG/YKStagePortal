@@ -1,0 +1,15 @@
+.fixed-storage-indicator {
+    /* Sposta l'angolo superiore sinistro al 50% della pagina */
+    transform: translateX(-50%);
+    /* Muove l'elemento indietro del 50% della sua propria larghezza per centrarlo */
+    z-index: 1050;
+    /* Assicura che sia sopra gli altri elementi di Bootstrap */
+}
+
+.deleted-storage-indicator {
+    /* Sposta l'angolo superiore sinistro al 50% della pagina */
+    transform: translateY(-50%);
+    /* Muove l'elemento indietro del 50% della sua propria larghezza per centrarlo */
+    z-index: 1050;
+    /* Assicura che sia sopra gli altri elementi di Bootstrap */
+}

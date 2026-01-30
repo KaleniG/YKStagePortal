@@ -1,0 +1,86 @@
+#1
+-> handle manual file upload interrupt/stop -> OK
+-> handle manual file upload cancel -> OK
+-> chidere all'utente prima di uscire dalla pagina se vuole davvero farlo -> OK
+-> le versioni incomplete contano per l'intera size del file che doveva essere caricato -> OK
+-> si può riprendere il upload -> OK
+-> se diverso upload file allora nuova versione -> OK
+-> complete -> colonna da aggiungere a 'files' -> OK
+-> muovere lo storage update da finalize a fileupload perche anche se la versione è a meta cmq si deve aggiungere lo spazio -> OK
+-> fatto controllo sulla ripresa di download, fare controllo su delete-restore e aggiornamento del file grande -> OK
+-> tutti i revert in php di uploa file devono anche sottrarre lo storage used ->  DA CONTROLLARE
+-> possible race condition between abortion of file upload and revertFileUpload in js 
+  -> revertFileUpload non elimina 'file' 
+    -> FORSE RISOLTA, SEMBRA MOLTO DI SI
+    -> Errori sono gestiti, invece di fare il rollback il file viene considerato incompleto ed eliminabile dall'utente dalle versioni del file
+
+#2
+-> controllo in caso validatechunk dice che il chunk esiste gia, allora controllo se il file fisico esiste per sicurezza, se non c'è lo mando -> OK
+-> exception dentro le catch delle exception -> PENSO DI SI -> TO TEST
+
+#3
+-> controllo storage_used/size on fiel move -> OK
+-> implementare la riprova fino a 3 tentativi sulle operazioni da parte javascript sulle richieste ajax (perlopiu upload) -> OK
+  -> metter in tutte action exception come in actionRevertFileUpload per i tentativi -> OK
+
+#4
+-> a lot of fucking repetition in php an maybe js -> OK
+
+#5
+-> restored_at per file/folders -> OK
+-> uploaded_at su file è l'ultima della ultima version uploaded_at -> OK
+-> timestamp with timezone. -> OK
+
+#6
+-> anullare donwload tasto -> OK
+
+#7
+-> gestire tre tentativi per tipo di errore -> OK
+
+#8
+-> instead of one per file paradigm use multifile paradigm -> not uploadFile but uploadFiles -> OK (quasi tutto)
+  -> riprendere upload fa riprendere davvero l'upload a partire dal chunk su cui si è fermati (è fattibile) -> OK
+  -> reimplement better multipart download/upload (generally async operations) -> OK
+    -> UploadFiles -> OK
+    -> DownloadFiles -> NO
+    -> StopUpload -> OK
+    -> StopAllUploads -> OK
+    -> DeleteFiles _> OK
+    -> MoveFiles -> OK
+    -> CopyFiles -> OK
+    -> RevertFiles -> OK
+-> validator class -> OK
+-> no hash generato su js ma su php, gay -> OK
+-> per samuele ritornare tutto in specs di register file -> OK
+
+#9
+-> controllo su storage_size ZERO per samuele quando faccio upload, delete, copy -> OK
+-> check if file exists before sending into delete queue -> OK
+-> controlli sul rename file in php -> OK
+
+#10
+-> fare revert quando il uploa fallisce pk nn lo faccio -> OK
+
+#11
+-> riportare il vecchio upload basato sul mandare il file intero e poi dividerlo sulla maccchina e poi fare uno studio sulla velocità tra questo e il nuovo su 100M, 1G file -> OK
+-> manage validatefilesupload happening even if calling revertallfilesupload and somehow still works out -> OK
+PROFILING DATA:
+[MULTIPART]
+  > 100M: 12479, 15823, 17735, 12341, 17806, 17013, 12350, 12436, 17926, 13132
+    AVG: 14904
+    MEDIAN: 14477
+  > 1G: 134882, 119318, 130775, 142960, 140713, 125260, 195231, 175093, 141532, 124613
+    AVG: 143037
+    MEDIAN: 137797
+[UNIPART]
+  > 100M: 14577, 14673, 16203, 13103, 14001, 16508, 15063, 17100, 13485, 18049
+    AVG: 15276
+    MEDIAN: 14868
+  > 1G: 201675, 192305, 176821, 209113, 174963, 166953, 182090, 231748, 192154, 158964
+    AVG: 188678
+    MEDIAN: 187122
+
+#12
+-> fixare visualizzazione messaggi da ajax in js e errori in php
+-> going multi wont prevent the possibility of two different users accessing in concurrence -> that can be resolved with queued updates
+-> manage UploadedFile errors.

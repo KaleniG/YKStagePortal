@@ -1,0 +1,20 @@
+[php.ini] => FROM REMOTE AND IN LOCALHOST
+upload_max_filesize = 12G
+post_max_size = 12G
+max_execution_time = 7200
+max_input_time = 7200
+memory_limit = 2048M
+
+[C:\xampp\apache\conf\httpd.conf] => LOCALHOST ONLY
+<VirtualHost *:80>
+    ServerName localhost
+    DocumentRoot "C:/xampp/htdocs/stage/web"
+
+    <Directory "C:/xampp/htdocs/stage/web">
+        AllowOverride All
+        Require all granted
+    </Directory>
+
+    ErrorLog "logs/stage-error.log"
+    CustomLog "logs/stage-access.log" combined
+</VirtualHost>
